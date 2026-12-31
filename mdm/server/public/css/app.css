@@ -1150,8 +1150,15 @@ fieldset.choices label small {
   gap: 8px;
   padding: 8px 10px;
 }
+.g-card-h b {
+  white-space: nowrap;
+}
 .g-card-h small {
   color: var(--muted);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  min-width: 0;
 }
 .g-card .card-body {
   aspect-ratio: var(--ar, 16 / 10);
