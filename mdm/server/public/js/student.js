@@ -11,7 +11,12 @@ import { $, $$, Board, api, h, icon, memoEl, penBar, store, toast, wsUrl } from 
 const APP = typeof window.WooriApp !== "undefined" ? window.WooriApp : null;
 
 const SAVE_KEY = "woori.student";
-const deviceId = store.get("woori.device") ?? crypto.randomUUID();
+// crypto.randomUUID는 HTTPS·localhost에서만 있어서, 학교 와이파이(http://192.168.x.x)에서도 되도록 직접 만들어요.
+function newDeviceId() {
+  const b = crypto.getRandomValues(new Uint8Array(16));
+  return [...b].map((x) => x.toString(16).padStart(2, "0")).join("");
+}
+const deviceId = store.get("woori.device") ?? newDeviceId();
 store.set("woori.device", deviceId);
 
 const S = {

@@ -1434,6 +1434,7 @@ $("#liveClose").addEventListener("click", () => {
 
 // ---------------------------------------------------------------- 화면 공유
 async function startShare() {
+  if (!window.isSecureContext) return toast("화면 공유는 https 주소나 서버 컴퓨터(localhost)에서 연 선생님 화면에서만 돼요.", "warn");
   if (!navigator.mediaDevices?.getDisplayMedia) return toast("이 브라우저는 화면 공유를 할 수 없어요. 컴퓨터의 크롬·엣지·웨일에서 해 주세요.", "warn");
   let stream;
   try {
